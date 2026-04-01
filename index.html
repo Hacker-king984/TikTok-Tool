@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hacker King TikTok Tool</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', monospace;
+  color: #00ffcc;
+  text-align: center;
+  background: url('https://images.unsplash.com/photo-1518779578993-ec3579fee39f') no-repeat center center/cover;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.85);
+  z-index:-1;
+}
+
+h1 {
+  font-size: 40px;
+  margin-top: 30px;
+  text-shadow: 0 0 20px #00ffcc;
+}
+
+p {
+  font-size: 18px;
+}
+
+input {
+  padding: 14px;
+  width: 260px;
+  font-size: 16px;
+  border: 2px solid #00ffcc;
+  background: black;
+  color: #00ffcc;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 14px 25px;
+  font-size: 16px;
+  border: none;
+  background: #00ffcc;
+  color: black;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #00cc99;
+  transform: scale(1.05);
+}
+
+/* Card */
+.card {
+  margin-top: 40px;
+  padding: 30px;
+  border-radius: 15px;
+  display: inline-block;
+  width: 320px;
+  backdrop-filter: blur(10px);
+  border: 2px solid #00ffcc;
+  box-shadow: 0 0 25px #00ffcc;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.profile-pic {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 4px solid #00ffcc;
+  margin-bottom: 15px;
+  box-shadow: 0 0 20px #00ffcc;
+}
+
+.name {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.username {
+  font-size: 18px;
+  color: #00cc99;
+  margin-bottom: 10px;
+}
+
+.info {
+  text-align: left;
+  margin-top: 15px;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.footer {
+  margin-top: 50px;
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+/* Loading animation */
+.loading {
+  margin-top: 20px;
+  font-size: 18px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>☠ HACKER KING TIKTOK TOOL ☠</h1>
+<p>Created by <b>Muhammad Jameer</b></p>
+
+<input type="text" id="username" placeholder="Enter TikTok Username">
+<br>
+<button onclick="getData()">Check Profile</button>
+
+<div id="result"></div>
+
+<div class="footer">🚀 Developed by Muhammad Jameer</div>
+
+<script>
+async function getData() {
+  let username = document.getElementById("username").value;
+
+  document.getElementById("result").innerHTML = "<div class='loading'>⏳ Loading...</div>";
+
+  try {
+    let res = await fetch("https://api.sociavault.com/tiktok/profile?username=" + username, {
+      headers: {
+        "Authorization": "sk_live_f03c50c70f217d10f350158527ff7598"
+      }
+    });
+
+    let data = await res.json();
+
+    if(data.success){
+      let user = data.data.user;
+      let stats = data.data.stats;
+
+      document.getElementById("result").innerHTML = `
+        <div class="card">
+          <img class="profile-pic" src="${user.avatarLarger}">
+          <div class="name">${user.nickname}</div>
+          <div class="username">@${user.uniqueId}</div>
+
+          <div class="info">
+            <div>👥 Followers: ${stats.followerCount}</div>
+            <div>➕ Following: ${stats.followingCount}</div>
+            <div>❤️ Likes: ${stats.heart}</div>
+            <div>🎬 Videos: ${stats.videoCount}</div>
+          </div>
+        </div>
+      `;
+    } else {
+      document.getElementById("result").innerHTML = "❌ User not found";
+    }
+
+  } catch (err) {
+    document.getElementById("result").innerHTML = "⚠️ Error loading data";
+  }
+}
+</script>
+
+</body>
+  </html>
